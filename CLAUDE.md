@@ -15,7 +15,7 @@ y automatizaciones. Documentación de producto futura en inglés; conversación 
 `agentflow/` → `agent/` (orchestrator, conversacion, verifier, render, prompts) · `tools/` (periodos, schemas, ventas,
 registry) · `db/` (connection, repositories/{ventas,historial}) · `llm/` (base, groq_client) · `observability/` ·
 `evals.py` · `cli.py`. Tests en `tests/{unit,integration,evals}`; `tests/fakes.py` tiene los dobles.
-Archivos del prototipo en la raíz (`agente.py`, `herramientas.py`, `database.py`) se conservan; `test_herramientas.py` sigue activo.
+Prototipo original en `prototipo/` (`agente.py`, `herramientas.py`, `database.py`, `probar_conexion.py`); `prototipo/test_herramientas.py` sigue activo. `scripts/apply_migration.py` usa `prototipo/database.py`.
 
 ## Decisiones que no deben romperse
 - El modelo nunca escribe SQL ni fechas: elige herramienta y un periodo nominal; Pydantic valida; el código calcula.

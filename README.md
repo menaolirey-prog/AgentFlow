@@ -55,7 +55,7 @@ Repository layout:
 | `docs/` | `api-design.md`, `frontend-design.md` |
 | `tests/` | `unit/`, `integration/` (needs PostgreSQL), `evals/` |
 
-The files `agente.py`, `database.py`, `herramientas.py` and `test_*.py` in the root belong to the original prototype and are kept.
+The first single-file prototype (`agente.py`, `herramientas.py`, `database.py`) lives in `prototipo/` for reference; its tests still run with the suite.
 
 ## Features
 

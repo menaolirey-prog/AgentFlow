@@ -56,7 +56,7 @@ Estructura del repositorio:
 | `docs/` | `api-design.md`, `frontend-design.md` |
 | `tests/` | `unit/`, `integration/` (requiere PostgreSQL), `evals/` |
 
-Los archivos `agente.py`, `database.py`, `herramientas.py` y `test_*.py` de la raíz pertenecen al prototipo original y se conservan.
+El primer prototipo de un solo archivo (`agente.py`, `herramientas.py`, `database.py`) está en `prototipo/` como referencia; sus pruebas siguen corriendo con el resto.
 
 ## Funcionalidades
 
