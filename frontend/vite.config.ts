@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
   const destino = env.AGENTFLOW_API_URL || "http://127.0.0.1:8000";
 
   return {
+    // El build de demo (`--mode demo`) se publica en una subruta (GitHub Pages): rutas relativas.
+    base: mode === "demo" ? "./" : "/",
     plugins: [react()],
     server: {
       host: "127.0.0.1",

@@ -63,6 +63,8 @@ table { border-collapse: collapse; }
 .sesion__nota { font-size: var(--text-xs); color: var(--ink-3); }
 
 /* ---- barra superior ---- */
+.aviso-demo { margin: 0; padding: var(--s-2) var(--s-5); border-bottom: 1px solid var(--accent-rule); background: var(--accent-soft); color: var(--ink); font-size: var(--text-sm); line-height: 1.5; }
+.aviso-demo a { color: var(--accent); font-weight: 550; }
 .tope { display: flex; align-items: center; gap: var(--s-3); height: 56px; flex: none; padding: 0 var(--s-4) 0 var(--s-5); border-bottom: 1px solid var(--rule); }
 .miga { display: flex; align-items: center; gap: var(--s-2); min-width: 0; font-size: var(--text-sm); color: var(--ink-3); }
 .miga svg { flex: none; }

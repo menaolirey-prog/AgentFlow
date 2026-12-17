@@ -10,6 +10,7 @@ reportes/
 
 frontend/node_modules/
 frontend/dist/
+frontend/dist-demo/
 *.tsbuildinfo
 
 # Metadatos de pip install -e

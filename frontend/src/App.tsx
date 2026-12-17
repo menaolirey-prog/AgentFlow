@@ -1,7 +1,7 @@
 import { ChevronRight, Menu, PanelRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  ErrorAPI, crearConversacion, enviarMensaje as enviarMensajeApi, listarConversaciones, obtenerMensajes,
+  ErrorAPI, MODO_DEMO, crearConversacion, enviarMensaje as enviarMensajeApi, listarConversaciones, obtenerMensajes,
   listarEjecucionesDeConversacion,
 } from "./api/cliente";
 import type { ConversacionResumen } from "./api/tipos";
@@ -144,6 +144,13 @@ export default function App() {
       />
 
       <div className="zona">
+        {MODO_DEMO && (
+          <p className="aviso-demo" role="note">
+            <strong>Demo sin backend:</strong> respuestas y reportes grabados con las herramientas reales sobre datos
+            ficticios (al 10/11/2026), sin modelo de lenguaje.{" "}
+            <a href="https://github.com/menaolirey-prog/AgentFlow">Ver el código</a>
+          </p>
+        )}
         <header className="tope">
           {movil && (
             <button type="button" className="icono-boton" onClick={() => setCajon(true)} aria-label="Abrir navegación" aria-expanded={cajon}>

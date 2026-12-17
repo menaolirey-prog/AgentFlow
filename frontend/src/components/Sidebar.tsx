@@ -1,4 +1,5 @@
 import { BarChart3, ChevronRight, MessageSquare, MessagesSquare, ListTree, Plus, RotateCw } from "lucide-react";
+import { MODO_DEMO } from "../api/cliente";
 import { useState } from "react";
 import type { ConversacionResumen } from "../api/tipos";
 import { agruparFecha, formatoCuando, type Grupo } from "../utils/fecha";
@@ -109,8 +110,8 @@ export function Sidebar({ vista, onVista, conversaciones, cargando, error, onRei
           <p className="sesion">
             <span className="sesion__punto" aria-hidden="true" />
             <span>
-              <span className="sesion__titulo">Sesión local</span>
-              <span className="sesion__nota">Clave compartida · un usuario</span>
+              <span className="sesion__titulo">{MODO_DEMO ? "Demo pública" : "Sesión local"}</span>
+              <span className="sesion__nota">{MODO_DEMO ? "Sin backend · datos ficticios" : "Clave compartida · un usuario"}</span>
             </span>
           </p>
         </div>

@@ -14,4 +14,12 @@ export const SUGERENCIAS = [
   "Compara las últimas 4 semanas por producto.",
 ];
 
+/** Preguntas grabadas para la demo pública (scripts/grabar_demo.py). Una prueba comprueba que coinciden con
+ * frontend/src/demo/grabacion.json. */
+export const PREGUNTAS_DEMO = [
+  ...SUGERENCIAS,
+  "¿Cuánto vendimos en lo que va del año?",
+  "Dame el reporte comercial de octubre.",
+];
+
 export const PRESETS_PERIODO = ["este_mes", "mes_anterior", "ultimos_7_dias", "ultimos_30_dias", "este_anio"] as const;

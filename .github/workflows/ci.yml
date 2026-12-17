@@ -57,6 +57,15 @@ jobs:
           DB_PASSWORD: ci_app
         run: python -m pytest -m integration
 
+      - name: La grabación de la demo coincide con la base
+        env:
+          DB_HOST: localhost
+          DB_PORT: "5432"
+          DB_NAME: agentflow
+          DB_USER: agentflow_app
+          DB_PASSWORD: ci_app
+        run: python scripts/grabar_demo.py --comprobar
+
   frontend:
     name: Frontend (tipos, pruebas, build)
     runs-on: ubuntu-latest
