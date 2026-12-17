@@ -179,3 +179,4 @@ Captured with the API responses mocked in the browser (not a live backend), so t
 
 - [`docs/api-design.md`](docs/api-design.md) — API design
 - [`docs/frontend-design.md`](docs/frontend-design.md) — frontend design, integration and phase-4 validation
+- [`docs/desarrollo.md`](docs/desarrollo.md) — development guide (Spanish): commands, structure, design rules

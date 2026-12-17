@@ -180,3 +180,4 @@ Tomadas con las respuestas de la API simuladas en el navegador (no es un backend
 
 - [`docs/api-design.md`](docs/api-design.md) — diseño de la API
 - [`docs/frontend-design.md`](docs/frontend-design.md) — diseño del frontend, integración y validación de la fase 4
+- [`docs/desarrollo.md`](docs/desarrollo.md) — guía de desarrollo: comandos, estructura y decisiones de diseño
