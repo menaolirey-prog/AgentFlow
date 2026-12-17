@@ -17,6 +17,7 @@ Los ejemplos usan Windows (`.venv\Scripts\python.exe`); en Linux o macOS es `.ve
 | Pruebas de integración (PostgreSQL local) | `python -m pytest -m integration` |
 | Verificar migraciones desde cero (base temporal) | `python scripts/verificar_migraciones.py` (administrador por variables `PG*`) |
 | Regrabar la demo pública | `python scripts/grabar_demo.py` (`--comprobar` solo compara) |
+| Evaluar la selección de herramientas con Groq (consume cuota) | `python scripts/evaluar_seleccion.py` → `docs/evaluacion.md` |
 | Agente en la terminal (consume cuota de Groq) | `python -m agentflow [--reanudar ID]` |
 | API | `python -m uvicorn agentflow.api.app:crear_app_desde_entorno --factory --host 127.0.0.1` |
 | Frontend | `cd frontend; npm install; npm run dev` → http://127.0.0.1:5173 |
