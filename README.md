@@ -140,7 +140,7 @@ cd frontend; npm test                               # Vitest (fetch mocked)
 cd frontend; npm run typecheck; npm run build
 ```
 
-At the time of the last commit: 254 unit tests, 19 integration tests and 36 frontend tests passed. Unit and frontend tests use fakes and mocks; none of them call Groq or Gemini. GitHub Actions (`.github/workflows/ci.yml`) runs all three suites on every push and pull request: the integration tests run against a PostgreSQL 16 service built from the migrations, connecting as the least-privilege `agentflow_app` role, after `scripts/verificar_migraciones.py` checks the migrations from scratch. The tool-selection evaluation harness lives in `agentflow/evals.py` and `tests/evals/`.
+At the time of the last commit: 256 unit tests, 19 integration tests and 36 frontend tests passed. Unit and frontend tests use fakes and mocks; none of them call Groq or Gemini. GitHub Actions (`.github/workflows/ci.yml`) runs all three suites on every push and pull request: the integration tests run against a PostgreSQL 16 service built from the migrations, connecting as the least-privilege `agentflow_app` role, after `scripts/verificar_migraciones.py` checks the migrations from scratch. The tool-selection evaluation harness lives in `agentflow/evals.py` and `tests/evals/`.
 
 ## Security
 
@@ -159,7 +159,6 @@ At the time of the last commit: 254 unit tests, 19 integration tests and 36 fron
 - The API does not link a message to its execution, so a resumed conversation that contained failed turns shows no per-turn trace.
 - Rate limits are in memory (single process).
 - Migrations are verified from scratch on PostgreSQL 16 in CI and were also verified on a local PostgreSQL 18 instance. The live demo database also contains 3 extra prototype sales (marked as demo by migration 006) that a fresh build does not have (84 vs 81 rows).
-- No license file has been added yet.
 
 ## Video Demo
 
@@ -180,3 +179,7 @@ Captured with the API responses mocked in the browser (not a live backend), so t
 - [`docs/api-design.md`](docs/api-design.md) — API design
 - [`docs/frontend-design.md`](docs/frontend-design.md) — frontend design, integration and phase-4 validation
 - [`docs/desarrollo.md`](docs/desarrollo.md) — development guide (Spanish): commands, structure, design rules
+
+## License
+
+[MIT](LICENSE) © 2026 Jimena

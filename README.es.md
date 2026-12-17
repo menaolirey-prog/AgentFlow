@@ -141,7 +141,7 @@ cd frontend; npm test                               # Vitest (fetch simulado)
 cd frontend; npm run typecheck; npm run build
 ```
 
-En el último commit de código pasaron 254 pruebas unitarias, 19 de integración y 36 del frontend. Las pruebas unitarias y del frontend usan dobles y mocks; ninguna llama a Groq ni a Gemini. GitHub Actions (`.github/workflows/ci.yml`) corre las tres suites en cada push y pull request: las de integración usan un servicio PostgreSQL 16 construido con las migraciones y se conectan con el rol de permisos mínimos `agentflow_app`, después de que `scripts/verificar_migraciones.py` compruebe las migraciones desde cero. El arnés de evaluación de selección de herramientas está en `agentflow/evals.py` y `tests/evals/`.
+En el último commit de código pasaron 256 pruebas unitarias, 19 de integración y 36 del frontend. Las pruebas unitarias y del frontend usan dobles y mocks; ninguna llama a Groq ni a Gemini. GitHub Actions (`.github/workflows/ci.yml`) corre las tres suites en cada push y pull request: las de integración usan un servicio PostgreSQL 16 construido con las migraciones y se conectan con el rol de permisos mínimos `agentflow_app`, después de que `scripts/verificar_migraciones.py` compruebe las migraciones desde cero. El arnés de evaluación de selección de herramientas está en `agentflow/evals.py` y `tests/evals/`.
 
 ## Seguridad
 
@@ -160,7 +160,6 @@ En el último commit de código pasaron 254 pruebas unitarias, 19 de integració
 - La API no vincula un mensaje con su ejecución, por lo que una conversación reanudada con turnos fallidos no muestra la traza por turno.
 - Los límites de tasa están en memoria (un solo proceso).
 - Las migraciones se verifican desde cero en PostgreSQL 16 en la CI y también se verificaron en una instancia local de PostgreSQL 18. La base demo de la autora incluye 3 ventas extra del prototipo (marcadas como demo por la migración 006) que una construcción nueva no tiene (84 frente a 81 filas).
-- Aún no se ha añadido un archivo de licencia.
 
 ## Demostración en video
 
@@ -181,3 +180,7 @@ Tomadas con las respuestas de la API simuladas en el navegador (no es un backend
 - [`docs/api-design.md`](docs/api-design.md) — diseño de la API
 - [`docs/frontend-design.md`](docs/frontend-design.md) — diseño del frontend, integración y validación de la fase 4
 - [`docs/desarrollo.md`](docs/desarrollo.md) — guía de desarrollo: comandos, estructura y decisiones de diseño
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Jimena
