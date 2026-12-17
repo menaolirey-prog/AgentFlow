@@ -60,6 +60,9 @@ cliente no-navegador (curl) o un bundle que la contenga la expone igualmente. To
    (b) autentica a la persona con su propio login y cookie `HttpOnly; Secure; SameSite=Strict`, (c) expone solo lo necesario, en modo
    **solo lectura sobre datos demo** y con límites por sesión. FastAPI solo escucha en red privada. Sigue siendo una clave
    compartida, no multiusuario: la identidad por usuario (JWT/OAuth + propietario) es una fase posterior.
+   **Implementado entretanto:** una demo pública estática y grabada (`npm run build:demo`, publicada con
+   `.github/workflows/demo.yml`). No usa clave ni backend: reproduce resultados reales de las herramientas sobre los datos
+   ficticios, grabados con `scripts/grabar_demo.py`. El BFF sigue haciendo falta para una demo en vivo del agente completo.
 3. **Descartado:** formulario que pega la clave en el navegador (pasa por el cliente) y `VITE_*` con la clave.
 
 ## Rediseño de la pantalla principal (entrega 1b)
@@ -74,7 +77,7 @@ de navegación. Los datos siguen siendo de muestra (`src/data/muestra.ts`).
 **Clave.** Implementado el proxy de desarrollo: `frontend/vite.config.ts` (código de Node, nunca empaquetado) lee `AGENTFLOW_API_KEY`
 del `.env` de la raíz con `loadEnv` y la añade como `Authorization: Bearer` a cada petición `/api/*` que reenvía a FastAPI. El código
 React solo usa rutas relativas (`/api/v1/...`). Verificado: `dist/` y `src/` no contienen `AGENTFLOW_API_KEY` ni `Bearer`. Sigue
-siendo una clave compartida de un solo usuario; para una demo pública se necesita el BFF con login propio (no implementado).
+siendo una clave compartida de un solo usuario; para una demo en vivo del agente completo se necesita el BFF con login propio (no implementado; la demo pública grabada no lo necesita).
 
 **Pantallas conectadas** (`frontend/src/api/cliente.ts` es el único punto de acceso HTTP):
 | Pantalla | Endpoints | Estados |

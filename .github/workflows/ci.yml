@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (unitarias + integración)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # Contraseña desechable: solo existe dentro de este contenedor de CI.
+          POSTGRES_PASSWORD: ci_admin
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: ci_admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: Pruebas unitarias (sin red ni base de datos)
+        run: python -m pytest
+
+      - name: Verificar migraciones desde cero (idempotencia, esquema, permisos)
+        run: python scripts/verificar_migraciones.py
+
+      - name: Crear base con el rol de la aplicación y aplicar migraciones
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE agentflow"
+          psql -v ON_ERROR_STOP=1 -d agentflow -v contrasena="'ci_app'" -f sql/setup/crear_rol_app.sql
+          for f in sql/migrations/[0-9][0-9][0-9]_*.sql; do
+            psql -q -v ON_ERROR_STOP=1 -d agentflow -f "$f"
+          done
+
+      - name: Pruebas de integración (rol agentflow_app, permisos mínimos)
+        env:
+          DB_HOST: localhost
+          DB_PORT: "5432"
+          DB_NAME: agentflow
+          DB_USER: agentflow_app
+          DB_PASSWORD: ci_app
+        run: python -m pytest -m integration
+
+      - name: La grabación de la demo coincide con la base
+        env:
+          DB_HOST: localhost
+          DB_PORT: "5432"
+          DB_NAME: agentflow
+          DB_USER: agentflow_app
+          DB_PASSWORD: ci_app
+        run: python scripts/grabar_demo.py --comprobar
+
+  frontend:
+    name: Frontend (tipos, pruebas, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

@@ -1,6 +1,7 @@
 import { AlertTriangle, RotateCw, SendHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { SUGERENCIAS } from "../data/referencia";
+import { MODO_DEMO } from "../api/cliente";
+import { PREGUNTAS_DEMO, SUGERENCIAS } from "../data/referencia";
 import type { Turno } from "../tipos";
 import { MarcaTile } from "./Marca";
 import { Markdown } from "./Markdown";
@@ -105,7 +106,7 @@ export function ChatView({ titulo, turnos, cargandoHistorial, errorHistorial, on
               <h2 className="vacio__titulo">Pregunta por tus ventas</h2>
               <p>Totales por periodo, ranking de productos, comparaciones y caídas. Cada cifra sale de la base de datos y puedes ver con qué herramienta se obtuvo.</p>
               <ul className="sugerencias">
-                {SUGERENCIAS.map((s) => (
+                {(MODO_DEMO ? PREGUNTAS_DEMO : SUGERENCIAS).map((s) => (
                   <li key={s}>
                     <button type="button" onClick={() => { setTexto(s); campo.current?.focus(); }}>
                       {s}

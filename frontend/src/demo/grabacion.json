@@ -1,0 +1,5909 @@
+{
+ "hoy": "2026-11-10",
+ "chat": [
+  {
+   "pregunta": "¿Cuánto vendimos este mes frente al mes pasado?",
+   "respuesta": "Periodo actual (2026-11-01 al 2026-11-10): S/ 6,650.00, 5 unidades.\nPeriodo anterior (2026-10-01 al 2026-10-31): S/ 59,900.00, 46 unidades.\nVariación de ingresos: S/ -53,250.00 (-88.9%).\nDatos: DEMO (ficticios, no son ventas reales).",
+   "herramienta": {
+    "nombre": "comparar_periodos",
+    "argumentos": {
+     "periodo_actual": "este_mes",
+     "periodo_anterior": "mes_anterior"
+    },
+    "duracion_ms": 23
+   }
+  },
+  {
+   "pregunta": "¿Qué productos cayeron más en octubre?",
+   "respuesta": "Productos en caída (2026-10-01 al 2026-10-31 frente a 2026-09-01 al 2026-09-30):\n- Mouse: S/ 800.00 -> S/ 500.00 (-37.5%)\nDatos: DEMO (ficticios, no son ventas reales).",
+   "herramienta": {
+    "nombre": "productos_en_caida",
+    "argumentos": {
+     "periodo_actual": "2026-10-01/2026-10-31",
+     "periodo_anterior": "2026-09-01/2026-09-30",
+     "limite": 5
+    },
+    "duracion_ms": 15
+   }
+  },
+  {
+   "pregunta": "Compara las últimas 4 semanas por producto.",
+   "respuesta": "Ventas por producto del 2026-10-14 al 2026-11-10:\n- Laptop: S/ 32,500.00 (13 unidades)\n- Monitor: S/ 9,600.00 (12 unidades)\n- Mouse: S/ 250.00 (5 unidades)\nDatos: DEMO (ficticios, no son ventas reales).",
+   "herramienta": {
+    "nombre": "ventas_por_producto",
+    "argumentos": {
+     "periodo": "2026-10-14/2026-11-10",
+     "ordenar_por": "ingresos",
+     "limite": 10
+    },
+    "duracion_ms": 13
+   }
+  },
+  {
+   "pregunta": "¿Cuánto vendimos en lo que va del año?",
+   "respuesta": "Ventas del 2026-01-01 al 2026-11-10: S/ 359,700.00, 312 unidades en 81 ventas.\nDatos: DEMO (ficticios, no son ventas reales).",
+   "herramienta": {
+    "nombre": "ventas_totales",
+    "argumentos": {
+     "periodo": "este_anio"
+    },
+    "duracion_ms": 6
+   }
+  },
+  {
+   "pregunta": "Dame el reporte comercial de octubre.",
+   "respuesta": "Reporte comercial del 2026-10-01 al 2026-10-31\nAVISO: Incluye datos ficticios de demostración (es_demo).\n\nDATOS REALES: S/ 0.00, 0 unidades, 0 ventas\n- sin ventas en el periodo\n\nDATOS DEMO (ficticios): S/ 59,900.00, 46 unidades, 12 ventas\n- Laptop: S/ 45,000.00 (18 unidades, 75.1%)\n- Monitor: S/ 14,400.00 (18 unidades, 24.0%)\n- Mouse: S/ 500.00 (10 unidades, 0.8%)\n\nTOTAL COMBINADO (real + demo): S/ 59,900.00, 46 unidades\nProducto líder por ingresos: Laptop",
+   "herramienta": {
+    "nombre": "reporte_ventas",
+    "argumentos": {
+     "periodo": "2026-10-01/2026-10-31",
+     "comparar_con": "",
+     "origen": "todos"
+    },
+    "duracion_ms": 5
+   }
+  }
+ ],
+ "reportes": {
+  "este_mes||todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,Laptop,2,5000.00,75.2,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,Monitor,2,1600.00,24.1,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,Mouse,1,50.00,0.8,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,TOTAL,5,6650.00,,,,,,2026-11-01,2026-11-10,,,PEN\ncombinado,TOTAL,5,6650.00,,,,,,2026-11-01,2026-11-10,,,PEN\n"
+  },
+  "este_mes||real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-11-01,2026-11-10,,,PEN\n"
+  },
+  "este_mes||demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,2,5000.00,75.2,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,Monitor,2,1600.00,24.1,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,Mouse,1,50.00,0.8,,,,,2026-11-01,2026-11-10,,,PEN\ndemo,TOTAL,5,6650.00,,,,,,2026-11-01,2026-11-10,,,PEN\n"
+  },
+  "este_mes|este_mes|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Laptop,2,5000.00,75.2,2,5000.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,2,1600.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,1,50.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,5,6650.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ncombinado,TOTAL,5,6650.00,,5,6650.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "este_mes|este_mes|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "este_mes|este_mes|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,2,5000.00,75.2,2,5000.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,2,1600.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,1,50.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,5,6650.00,0.00,0.0,2026-11-01,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "este_mes|mes_anterior|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": -53250.0,
+       "variacion_ingresos_pct": -88.9,
+       "variacion_unidades": -41,
+       "variacion_unidades_pct": -89.1
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": -40000.0,
+        "variacion_pct": -88.9
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": -12800.0,
+        "variacion_pct": -88.9
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": -450.0,
+        "variacion_pct": -90.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": -53250.0,
+     "variacion_ingresos_pct": -88.9,
+     "variacion_unidades": -41,
+     "variacion_unidades_pct": -89.1
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Laptop,2,5000.00,75.2,18,45000.00,-40000.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,2,1600.00,24.1,18,14400.00,-12800.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,1,50.00,0.8,10,500.00,-450.00,-90.0,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,5,6650.00,,46,59900.00,-53250.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ncombinado,TOTAL,5,6650.00,,46,59900.00,-53250.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "este_mes|mes_anterior|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "este_mes|mes_anterior|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": -53250.0,
+       "variacion_ingresos_pct": -88.9,
+       "variacion_unidades": -41,
+       "variacion_unidades_pct": -89.1
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": -40000.0,
+        "variacion_pct": -88.9
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": -12800.0,
+        "variacion_pct": -88.9
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": -450.0,
+        "variacion_pct": -90.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": -53250.0,
+     "variacion_ingresos_pct": -88.9,
+     "variacion_unidades": -41,
+     "variacion_unidades_pct": -89.1
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,2,5000.00,75.2,18,45000.00,-40000.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,2,1600.00,24.1,18,14400.00,-12800.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,1,50.00,0.8,10,500.00,-450.00,-90.0,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,5,6650.00,,46,59900.00,-53250.00,-88.9,2026-11-01,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "este_mes|ultimos_7_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 6650.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 5,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 5000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 1600.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 50.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 6650.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 5,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Laptop,2,5000.00,75.2,0,0.00,5000.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,0,0.00,1600.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,0,0.00,50.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,0,0.00,6650.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ncombinado,TOTAL,5,6650.00,,0,0.00,6650.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "este_mes|ultimos_7_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "este_mes|ultimos_7_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 6650.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 5,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 5000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 1600.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 50.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 6650.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 5,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,2,5000.00,75.2,0,0.00,5000.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,0,0.00,1600.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,0,0.00,50.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,0,0.00,6650.00,,2026-11-01,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "este_mes|ultimos_30_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": -48300.0,
+       "variacion_ingresos_pct": -87.9,
+       "variacion_unidades": -36,
+       "variacion_unidades_pct": -87.8
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": -37500.0,
+        "variacion_pct": -88.2
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": -10400.0,
+        "variacion_pct": -86.7
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": -400.0,
+        "variacion_pct": -88.9
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": -48300.0,
+     "variacion_ingresos_pct": -87.9,
+     "variacion_unidades": -36,
+     "variacion_unidades_pct": -87.8
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Laptop,2,5000.00,75.2,17,42500.00,-37500.00,-88.2,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,15,12000.00,-10400.00,-86.7,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,9,450.00,-400.00,-88.9,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,41,54950.00,-48300.00,-87.9,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ncombinado,TOTAL,5,6650.00,,41,54950.00,-48300.00,-87.9,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "este_mes|ultimos_30_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "este_mes|ultimos_30_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": -48300.0,
+       "variacion_ingresos_pct": -87.9,
+       "variacion_unidades": -36,
+       "variacion_unidades_pct": -87.8
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": -37500.0,
+        "variacion_pct": -88.2
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": -10400.0,
+        "variacion_pct": -86.7
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": -400.0,
+        "variacion_pct": -88.9
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": -48300.0,
+     "variacion_ingresos_pct": -87.9,
+     "variacion_unidades": -36,
+     "variacion_unidades_pct": -87.8
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,2,5000.00,75.2,17,42500.00,-37500.00,-88.2,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,15,12000.00,-10400.00,-86.7,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,9,450.00,-400.00,-88.9,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,41,54950.00,-48300.00,-87.9,2026-11-01,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "este_mes|este_anio|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -353050.0,
+       "variacion_ingresos_pct": -98.2,
+       "variacion_unidades": -307,
+       "variacion_unidades_pct": -98.4
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -265000.0,
+        "variacion_pct": -98.1
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -83200.0,
+        "variacion_pct": -98.1
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4850.0,
+        "variacion_pct": -99.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -353050.0,
+     "variacion_ingresos_pct": -98.2,
+     "variacion_unidades": -307,
+     "variacion_unidades_pct": -98.4
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Laptop,2,5000.00,75.2,108,270000.00,-265000.00,-98.1,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,106,84800.00,-83200.00,-98.1,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,98,4900.00,-4850.00,-99.0,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,312,359700.00,-353050.00,-98.2,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ncombinado,TOTAL,5,6650.00,,312,359700.00,-353050.00,-98.2,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "este_mes|este_anio|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "este_mes|este_anio|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 6650.0,
+       "unidades": 5,
+       "numero_ventas": 3,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -353050.0,
+       "variacion_ingresos_pct": -98.2,
+       "variacion_unidades": -307,
+       "variacion_unidades_pct": -98.4
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 2,
+        "ingresos": 5000.0,
+        "participacion_pct": 75.2,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -265000.0,
+        "variacion_pct": -98.1
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 2,
+        "ingresos": 1600.0,
+        "participacion_pct": 24.1,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -83200.0,
+        "variacion_pct": -98.1
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 1,
+        "ingresos": 50.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4850.0,
+        "variacion_pct": -99.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 6650.0,
+     "unidades": 5,
+     "numero_ventas": 3,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -353050.0,
+     "variacion_ingresos_pct": -98.2,
+     "variacion_unidades": -307,
+     "variacion_unidades_pct": -98.4
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,2,5000.00,75.2,108,270000.00,-265000.00,-98.1,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,2,1600.00,24.1,106,84800.00,-83200.00,-98.1,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,1,50.00,0.8,98,4900.00,-4850.00,-99.0,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,5,6650.00,,312,359700.00,-353050.00,-98.2,2026-11-01,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "mes_anterior||todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,Laptop,18,45000.00,75.1,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,Monitor,18,14400.00,24.0,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,Mouse,10,500.00,0.8,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,TOTAL,46,59900.00,,,,,,2026-10-01,2026-10-31,,,PEN\ncombinado,TOTAL,46,59900.00,,,,,,2026-10-01,2026-10-31,,,PEN\n"
+  },
+  "mes_anterior||real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-10-01,2026-10-31,,,PEN\n"
+  },
+  "mes_anterior||demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,18,45000.00,75.1,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,Monitor,18,14400.00,24.0,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,Mouse,10,500.00,0.8,,,,,2026-10-01,2026-10-31,,,PEN\ndemo,TOTAL,46,59900.00,,,,,,2026-10-01,2026-10-31,,,PEN\n"
+  },
+  "mes_anterior|este_mes|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 53250.0,
+       "variacion_ingresos_pct": 800.8,
+       "variacion_unidades": 41,
+       "variacion_unidades_pct": 820.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 40000.0,
+        "variacion_pct": 800.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 12800.0,
+        "variacion_pct": 800.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 450.0,
+        "variacion_pct": 900.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 53250.0,
+     "variacion_ingresos_pct": 800.8,
+     "variacion_unidades": 41,
+     "variacion_unidades_pct": 820.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,Laptop,18,45000.00,75.1,2,5000.00,40000.00,800.0,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,2,1600.00,12800.00,800.0,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,1,50.00,450.00,900.0,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,5,6650.00,53250.00,800.8,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ncombinado,TOTAL,46,59900.00,,5,6650.00,53250.00,800.8,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\n"
+  },
+  "mes_anterior|este_mes|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\n"
+  },
+  "mes_anterior|este_mes|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 53250.0,
+       "variacion_ingresos_pct": 800.8,
+       "variacion_unidades": 41,
+       "variacion_unidades_pct": 820.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 40000.0,
+        "variacion_pct": 800.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 12800.0,
+        "variacion_pct": 800.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 450.0,
+        "variacion_pct": 900.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 53250.0,
+     "variacion_ingresos_pct": 800.8,
+     "variacion_unidades": 41,
+     "variacion_unidades_pct": 820.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,18,45000.00,75.1,2,5000.00,40000.00,800.0,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,2,1600.00,12800.00,800.0,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,1,50.00,450.00,900.0,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,5,6650.00,53250.00,800.8,2026-10-01,2026-10-31,2026-11-01,2026-11-10,PEN\n"
+  },
+  "mes_anterior|mes_anterior|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,Laptop,18,45000.00,75.1,18,45000.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,Monitor,18,14400.00,24.0,18,14400.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,Mouse,10,500.00,0.8,10,500.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,46,59900.00,,46,59900.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ncombinado,TOTAL,46,59900.00,,46,59900.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\n"
+  },
+  "mes_anterior|mes_anterior|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\n"
+  },
+  "mes_anterior|mes_anterior|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,18,45000.00,75.1,18,45000.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,Monitor,18,14400.00,24.0,18,14400.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,Mouse,10,500.00,0.8,10,500.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,46,59900.00,,46,59900.00,0.00,0.0,2026-10-01,2026-10-31,2026-10-01,2026-10-31,PEN\n"
+  },
+  "mes_anterior|ultimos_7_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 59900.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 46,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 45000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 14400.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 500.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 59900.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 46,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,Laptop,18,45000.00,75.1,0,0.00,45000.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,0,0.00,14400.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,0,0.00,500.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,0,0.00,59900.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ncombinado,TOTAL,46,59900.00,,0,0.00,59900.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\n"
+  },
+  "mes_anterior|ultimos_7_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\n"
+  },
+  "mes_anterior|ultimos_7_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 59900.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 46,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 45000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 14400.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 500.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 59900.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 46,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,18,45000.00,75.1,0,0.00,45000.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,0,0.00,14400.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,0,0.00,500.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,0,0.00,59900.00,,2026-10-01,2026-10-31,2026-11-04,2026-11-10,PEN\n"
+  },
+  "mes_anterior|ultimos_30_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": 4950.0,
+       "variacion_ingresos_pct": 9.0,
+       "variacion_unidades": 5,
+       "variacion_unidades_pct": 12.2
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": 2500.0,
+        "variacion_pct": 5.9
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": 2400.0,
+        "variacion_pct": 20.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": 50.0,
+        "variacion_pct": 11.1
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": 4950.0,
+     "variacion_ingresos_pct": 9.0,
+     "variacion_unidades": 5,
+     "variacion_unidades_pct": 12.2
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,Laptop,18,45000.00,75.1,17,42500.00,2500.00,5.9,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,15,12000.00,2400.00,20.0,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,9,450.00,50.00,11.1,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,41,54950.00,4950.00,9.0,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ncombinado,TOTAL,46,59900.00,,41,54950.00,4950.00,9.0,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\n"
+  },
+  "mes_anterior|ultimos_30_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\n"
+  },
+  "mes_anterior|ultimos_30_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": 4950.0,
+       "variacion_ingresos_pct": 9.0,
+       "variacion_unidades": 5,
+       "variacion_unidades_pct": 12.2
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": 2500.0,
+        "variacion_pct": 5.9
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": 2400.0,
+        "variacion_pct": 20.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": 50.0,
+        "variacion_pct": 11.1
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": 4950.0,
+     "variacion_ingresos_pct": 9.0,
+     "variacion_unidades": 5,
+     "variacion_unidades_pct": 12.2
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,18,45000.00,75.1,17,42500.00,2500.00,5.9,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,15,12000.00,2400.00,20.0,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,9,450.00,50.00,11.1,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,41,54950.00,4950.00,9.0,2026-10-01,2026-10-31,2026-10-12,2026-11-10,PEN\n"
+  },
+  "mes_anterior|este_anio|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -299800.0,
+       "variacion_ingresos_pct": -83.3,
+       "variacion_unidades": -266,
+       "variacion_unidades_pct": -85.3
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -225000.0,
+        "variacion_pct": -83.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -70400.0,
+        "variacion_pct": -83.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4400.0,
+        "variacion_pct": -89.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -299800.0,
+     "variacion_ingresos_pct": -83.3,
+     "variacion_unidades": -266,
+     "variacion_unidades_pct": -85.3
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,Laptop,18,45000.00,75.1,108,270000.00,-225000.00,-83.3,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,106,84800.00,-70400.00,-83.0,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,98,4900.00,-4400.00,-89.8,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,312,359700.00,-299800.00,-83.3,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ncombinado,TOTAL,46,59900.00,,312,359700.00,-299800.00,-83.3,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\n"
+  },
+  "mes_anterior|este_anio|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\n"
+  },
+  "mes_anterior|este_anio|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 59900.0,
+       "unidades": 46,
+       "numero_ventas": 12,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -299800.0,
+       "variacion_ingresos_pct": -83.3,
+       "variacion_unidades": -266,
+       "variacion_unidades_pct": -85.3
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 18,
+        "ingresos": 45000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -225000.0,
+        "variacion_pct": -83.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 18,
+        "ingresos": 14400.0,
+        "participacion_pct": 24.0,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -70400.0,
+        "variacion_pct": -83.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 10,
+        "ingresos": 500.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4400.0,
+        "variacion_pct": -89.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 59900.0,
+     "unidades": 46,
+     "numero_ventas": 12,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -299800.0,
+     "variacion_ingresos_pct": -83.3,
+     "variacion_unidades": -266,
+     "variacion_unidades_pct": -85.3
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,18,45000.00,75.1,108,270000.00,-225000.00,-83.3,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,Monitor,18,14400.00,24.0,106,84800.00,-70400.00,-83.0,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,Mouse,10,500.00,0.8,98,4900.00,-4400.00,-89.8,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,46,59900.00,,312,359700.00,-299800.00,-83.3,2026-10-01,2026-10-31,2026-01-01,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias||todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-11-04,2026-11-10,,,PEN\ndemo,TOTAL,0,0.00,,,,,,2026-11-04,2026-11-10,,,PEN\ncombinado,TOTAL,0,0.00,,,,,,2026-11-04,2026-11-10,,,PEN\n"
+  },
+  "ultimos_7_dias||real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-11-04,2026-11-10,,,PEN\n"
+  },
+  "ultimos_7_dias||demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,TOTAL,0,0.00,,,,,,2026-11-04,2026-11-10,,,PEN\n"
+  },
+  "ultimos_7_dias|este_mes|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": -6650.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -5,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": -5000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": -1600.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": -50.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": -6650.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -5,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Laptop,0,0.00,,2,5000.00,-5000.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,0,0.00,,2,1600.00,-1600.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,0,0.00,,1,50.00,-50.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,5,6650.00,-6650.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ncombinado,TOTAL,0,0.00,,5,6650.00,-6650.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|este_mes|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|este_mes|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": -6650.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -5,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": -5000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": -1600.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": -50.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": -6650.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -5,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,0,0.00,,2,5000.00,-5000.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,0,0.00,,2,1600.00,-1600.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,0,0.00,,1,50.00,-50.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,5,6650.00,-6650.00,-100.0,2026-11-04,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|mes_anterior|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": -59900.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -46,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": -45000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": -14400.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": -500.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": -59900.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -46,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Laptop,0,0.00,,18,45000.00,-45000.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,0,0.00,,18,14400.00,-14400.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,0,0.00,,10,500.00,-500.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,0,0.00,,46,59900.00,-59900.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ncombinado,TOTAL,0,0.00,,46,59900.00,-59900.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "ultimos_7_dias|mes_anterior|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "ultimos_7_dias|mes_anterior|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": -59900.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -46,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": -45000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": -14400.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": -500.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": -59900.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -46,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,0,0.00,,18,45000.00,-45000.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,0,0.00,,18,14400.00,-14400.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,0,0.00,,10,500.00,-500.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,0,0.00,,46,59900.00,-59900.00,-100.0,2026-11-04,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "ultimos_7_dias|ultimos_7_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-04,2026-11-10,PEN\ncombinado,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|ultimos_7_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|ultimos_7_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|ultimos_30_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": -54950.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -41,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": -42500.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": -12000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": -450.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": -54950.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -41,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Laptop,0,0.00,,17,42500.00,-42500.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,0,0.00,,15,12000.00,-12000.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,0,0.00,,9,450.00,-450.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,41,54950.00,-54950.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ncombinado,TOTAL,0,0.00,,41,54950.00,-54950.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|ultimos_30_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|ultimos_30_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": -54950.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -41,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": -42500.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": -12000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": -450.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": -54950.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -41,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,0,0.00,,17,42500.00,-42500.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,0,0.00,,15,12000.00,-12000.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,0,0.00,,9,450.00,-450.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,41,54950.00,-54950.00,-100.0,2026-11-04,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|este_anio|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -359700.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -312,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -270000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -84800.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4900.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -359700.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -312,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Laptop,0,0.00,,108,270000.00,-270000.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,0,0.00,,106,84800.00,-84800.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,0,0.00,,98,4900.00,-4900.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,312,359700.00,-359700.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ncombinado,TOTAL,0,0.00,,312,359700.00,-359700.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|este_anio|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "ultimos_7_dias|este_anio|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -359700.0,
+       "variacion_ingresos_pct": -100.0,
+       "variacion_unidades": -312,
+       "variacion_unidades_pct": -100.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -270000.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -84800.0,
+        "variacion_pct": -100.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 0,
+        "ingresos": 0.0,
+        "participacion_pct": null,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4900.0,
+        "variacion_pct": -100.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -359700.0,
+     "variacion_ingresos_pct": -100.0,
+     "variacion_unidades": -312,
+     "variacion_unidades_pct": -100.0
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,0,0.00,,108,270000.00,-270000.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,0,0.00,,106,84800.00,-84800.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,0,0.00,,98,4900.00,-4900.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,0,0.00,,312,359700.00,-359700.00,-100.0,2026-11-04,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias||todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,Laptop,17,42500.00,77.3,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,Monitor,15,12000.00,21.8,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,Mouse,9,450.00,0.8,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,TOTAL,41,54950.00,,,,,,2026-10-12,2026-11-10,,,PEN\ncombinado,TOTAL,41,54950.00,,,,,,2026-10-12,2026-11-10,,,PEN\n"
+  },
+  "ultimos_30_dias||real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-10-12,2026-11-10,,,PEN\n"
+  },
+  "ultimos_30_dias||demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,17,42500.00,77.3,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,Monitor,15,12000.00,21.8,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,Mouse,9,450.00,0.8,,,,,2026-10-12,2026-11-10,,,PEN\ndemo,TOTAL,41,54950.00,,,,,,2026-10-12,2026-11-10,,,PEN\n"
+  },
+  "ultimos_30_dias|este_mes|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 48300.0,
+       "variacion_ingresos_pct": 726.3,
+       "variacion_unidades": 36,
+       "variacion_unidades_pct": 720.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 37500.0,
+        "variacion_pct": 750.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 10400.0,
+        "variacion_pct": 650.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 400.0,
+        "variacion_pct": 800.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 48300.0,
+     "variacion_ingresos_pct": 726.3,
+     "variacion_unidades": 36,
+     "variacion_unidades_pct": 720.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Laptop,17,42500.00,77.3,2,5000.00,37500.00,750.0,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,2,1600.00,10400.00,650.0,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,1,50.00,400.00,800.0,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,5,6650.00,48300.00,726.3,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ncombinado,TOTAL,41,54950.00,,5,6650.00,48300.00,726.3,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|este_mes|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|este_mes|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 48300.0,
+       "variacion_ingresos_pct": 726.3,
+       "variacion_unidades": 36,
+       "variacion_unidades_pct": 720.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 37500.0,
+        "variacion_pct": 750.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 10400.0,
+        "variacion_pct": 650.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 400.0,
+        "variacion_pct": 800.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 48300.0,
+     "variacion_ingresos_pct": 726.3,
+     "variacion_unidades": 36,
+     "variacion_unidades_pct": 720.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,17,42500.00,77.3,2,5000.00,37500.00,750.0,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,2,1600.00,10400.00,650.0,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,1,50.00,400.00,800.0,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,5,6650.00,48300.00,726.3,2026-10-12,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|mes_anterior|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": -4950.0,
+       "variacion_ingresos_pct": -8.3,
+       "variacion_unidades": -5,
+       "variacion_unidades_pct": -10.9
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": -2500.0,
+        "variacion_pct": -5.6
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": -2400.0,
+        "variacion_pct": -16.7
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": -50.0,
+        "variacion_pct": -10.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": -4950.0,
+     "variacion_ingresos_pct": -8.3,
+     "variacion_unidades": -5,
+     "variacion_unidades_pct": -10.9
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Laptop,17,42500.00,77.3,18,45000.00,-2500.00,-5.6,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,15,12000.00,21.8,18,14400.00,-2400.00,-16.7,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,9,450.00,0.8,10,500.00,-50.00,-10.0,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,41,54950.00,,46,59900.00,-4950.00,-8.3,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ncombinado,TOTAL,41,54950.00,,46,59900.00,-4950.00,-8.3,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "ultimos_30_dias|mes_anterior|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "ultimos_30_dias|mes_anterior|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": -4950.0,
+       "variacion_ingresos_pct": -8.3,
+       "variacion_unidades": -5,
+       "variacion_unidades_pct": -10.9
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": -2500.0,
+        "variacion_pct": -5.6
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": -2400.0,
+        "variacion_pct": -16.7
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": -50.0,
+        "variacion_pct": -10.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": -4950.0,
+     "variacion_ingresos_pct": -8.3,
+     "variacion_unidades": -5,
+     "variacion_unidades_pct": -10.9
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,17,42500.00,77.3,18,45000.00,-2500.00,-5.6,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,15,12000.00,21.8,18,14400.00,-2400.00,-16.7,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,9,450.00,0.8,10,500.00,-50.00,-10.0,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,41,54950.00,,46,59900.00,-4950.00,-8.3,2026-10-12,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "ultimos_30_dias|ultimos_7_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 54950.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 41,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 42500.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 12000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 450.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 54950.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 41,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Laptop,17,42500.00,77.3,0,0.00,42500.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,0,0.00,12000.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,0,0.00,450.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,0,0.00,54950.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ncombinado,TOTAL,41,54950.00,,0,0.00,54950.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|ultimos_7_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|ultimos_7_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 54950.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 41,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 42500.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 12000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 450.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 54950.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 41,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,17,42500.00,77.3,0,0.00,42500.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,0,0.00,12000.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,0,0.00,450.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,0,0.00,54950.00,,2026-10-12,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|ultimos_30_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Laptop,17,42500.00,77.3,17,42500.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,15,12000.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,9,450.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,41,54950.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ncombinado,TOTAL,41,54950.00,,41,54950.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|ultimos_30_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|ultimos_30_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,17,42500.00,77.3,17,42500.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,15,12000.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,9,450.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,41,54950.00,0.00,0.0,2026-10-12,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|este_anio|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -304750.0,
+       "variacion_ingresos_pct": -84.7,
+       "variacion_unidades": -271,
+       "variacion_unidades_pct": -86.9
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -227500.0,
+        "variacion_pct": -84.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -72800.0,
+        "variacion_pct": -85.8
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4450.0,
+        "variacion_pct": -90.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -304750.0,
+     "variacion_ingresos_pct": -84.7,
+     "variacion_unidades": -271,
+     "variacion_unidades_pct": -86.9
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Laptop,17,42500.00,77.3,108,270000.00,-227500.00,-84.3,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,106,84800.00,-72800.00,-85.8,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,98,4900.00,-4450.00,-90.8,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,312,359700.00,-304750.00,-84.7,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ncombinado,TOTAL,41,54950.00,,312,359700.00,-304750.00,-84.7,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|este_anio|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "ultimos_30_dias|este_anio|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 54950.0,
+       "unidades": 41,
+       "numero_ventas": 12,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": -304750.0,
+       "variacion_ingresos_pct": -84.7,
+       "variacion_unidades": -271,
+       "variacion_unidades_pct": -86.9
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 17,
+        "ingresos": 42500.0,
+        "participacion_pct": 77.3,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": -227500.0,
+        "variacion_pct": -84.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 15,
+        "ingresos": 12000.0,
+        "participacion_pct": 21.8,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": -72800.0,
+        "variacion_pct": -85.8
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 9,
+        "ingresos": 450.0,
+        "participacion_pct": 0.8,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": -4450.0,
+        "variacion_pct": -90.8
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 54950.0,
+     "unidades": 41,
+     "numero_ventas": 12,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": -304750.0,
+     "variacion_ingresos_pct": -84.7,
+     "variacion_unidades": -271,
+     "variacion_unidades_pct": -86.9
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,17,42500.00,77.3,108,270000.00,-227500.00,-84.3,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,15,12000.00,21.8,106,84800.00,-72800.00,-85.8,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,9,450.00,0.8,98,4900.00,-4450.00,-90.8,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,41,54950.00,,312,359700.00,-304750.00,-84.7,2026-10-12,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "este_anio||todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,Laptop,108,270000.00,75.1,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,Monitor,106,84800.00,23.6,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,Mouse,98,4900.00,1.4,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,TOTAL,312,359700.00,,,,,,2026-01-01,2026-11-10,,,PEN\ncombinado,TOTAL,312,359700.00,,,,,,2026-01-01,2026-11-10,,,PEN\n"
+  },
+  "este_anio||real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0
+    },
+    "producto_lider": null
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,,,,,2026-01-01,2026-11-10,,,PEN\n"
+  },
+  "este_anio||demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81
+    },
+    "producto_lider": "Laptop"
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,108,270000.00,75.1,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,Monitor,106,84800.00,23.6,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,Mouse,98,4900.00,1.4,,,,,2026-01-01,2026-11-10,,,PEN\ndemo,TOTAL,312,359700.00,,,,,,2026-01-01,2026-11-10,,,PEN\n"
+  },
+  "este_anio|este_mes|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 353050.0,
+       "variacion_ingresos_pct": 5309.0,
+       "variacion_unidades": 307,
+       "variacion_unidades_pct": 6140.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 265000.0,
+        "variacion_pct": 5300.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 83200.0,
+        "variacion_pct": 5200.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 4850.0,
+        "variacion_pct": 9700.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 353050.0,
+     "variacion_ingresos_pct": 5309.0,
+     "variacion_unidades": 307,
+     "variacion_unidades_pct": 6140.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Laptop,108,270000.00,75.1,2,5000.00,265000.00,5300.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,2,1600.00,83200.00,5200.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,1,50.00,4850.00,9700.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,5,6650.00,353050.00,5309.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ncombinado,TOTAL,312,359700.00,,5,6650.00,353050.00,5309.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "este_anio|este_mes|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "este_anio|este_mes|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 6650.0,
+       "unidades_anterior": 5,
+       "variacion_ingresos": 353050.0,
+       "variacion_ingresos_pct": 5309.0,
+       "variacion_unidades": 307,
+       "variacion_unidades_pct": 6140.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 5000.0,
+        "variacion_ingresos": 265000.0,
+        "variacion_pct": 5300.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 2,
+        "ingresos_anterior": 1600.0,
+        "variacion_ingresos": 83200.0,
+        "variacion_pct": 5200.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 1,
+        "ingresos_anterior": 50.0,
+        "variacion_ingresos": 4850.0,
+        "variacion_pct": 9700.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 6650.0,
+     "unidades_anterior": 5,
+     "variacion_ingresos": 353050.0,
+     "variacion_ingresos_pct": 5309.0,
+     "variacion_unidades": 307,
+     "variacion_unidades_pct": 6140.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,108,270000.00,75.1,2,5000.00,265000.00,5300.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,2,1600.00,83200.00,5200.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,1,50.00,4850.00,9700.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,5,6650.00,353050.00,5309.0,2026-01-01,2026-11-10,2026-11-01,2026-11-10,PEN\n"
+  },
+  "este_anio|mes_anterior|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": 299800.0,
+       "variacion_ingresos_pct": 500.5,
+       "variacion_unidades": 266,
+       "variacion_unidades_pct": 578.3
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": 225000.0,
+        "variacion_pct": 500.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": 70400.0,
+        "variacion_pct": 488.9
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": 4400.0,
+        "variacion_pct": 880.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": 299800.0,
+     "variacion_ingresos_pct": 500.5,
+     "variacion_unidades": 266,
+     "variacion_unidades_pct": 578.3
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Laptop,108,270000.00,75.1,18,45000.00,225000.00,500.0,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,106,84800.00,23.6,18,14400.00,70400.00,488.9,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,98,4900.00,1.4,10,500.00,4400.00,880.0,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,312,359700.00,,46,59900.00,299800.00,500.5,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ncombinado,TOTAL,312,359700.00,,46,59900.00,299800.00,500.5,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "este_anio|mes_anterior|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "este_anio|mes_anterior|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 59900.0,
+       "unidades_anterior": 46,
+       "variacion_ingresos": 299800.0,
+       "variacion_ingresos_pct": 500.5,
+       "variacion_unidades": 266,
+       "variacion_unidades_pct": 578.3
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 45000.0,
+        "variacion_ingresos": 225000.0,
+        "variacion_pct": 500.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 18,
+        "ingresos_anterior": 14400.0,
+        "variacion_ingresos": 70400.0,
+        "variacion_pct": 488.9
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 10,
+        "ingresos_anterior": 500.0,
+        "variacion_ingresos": 4400.0,
+        "variacion_pct": 880.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 59900.0,
+     "unidades_anterior": 46,
+     "variacion_ingresos": 299800.0,
+     "variacion_ingresos_pct": 500.5,
+     "variacion_unidades": 266,
+     "variacion_unidades_pct": 578.3
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-01",
+     "fin": "2026-10-31"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,108,270000.00,75.1,18,45000.00,225000.00,500.0,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Monitor,106,84800.00,23.6,18,14400.00,70400.00,488.9,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,Mouse,98,4900.00,1.4,10,500.00,4400.00,880.0,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\ndemo,TOTAL,312,359700.00,,46,59900.00,299800.00,500.5,2026-01-01,2026-11-10,2026-10-01,2026-10-31,PEN\n"
+  },
+  "este_anio|ultimos_7_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 359700.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 312,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 270000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 84800.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 4900.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 359700.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 312,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Laptop,108,270000.00,75.1,0,0.00,270000.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,0,0.00,84800.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,0,0.00,4900.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,0,0.00,359700.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ncombinado,TOTAL,312,359700.00,,0,0.00,359700.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "este_anio|ultimos_7_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "este_anio|ultimos_7_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 359700.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 312,
+       "variacion_unidades_pct": null
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 270000.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 84800.0,
+        "variacion_pct": null
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 0,
+        "ingresos_anterior": 0.0,
+        "variacion_ingresos": 4900.0,
+        "variacion_pct": null
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 359700.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 312,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-11-04",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,108,270000.00,75.1,0,0.00,270000.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,0,0.00,84800.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,0,0.00,4900.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,0,0.00,359700.00,,2026-01-01,2026-11-10,2026-11-04,2026-11-10,PEN\n"
+  },
+  "este_anio|ultimos_30_dias|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": 304750.0,
+       "variacion_ingresos_pct": 554.6,
+       "variacion_unidades": 271,
+       "variacion_unidades_pct": 661.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": 227500.0,
+        "variacion_pct": 535.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": 72800.0,
+        "variacion_pct": 606.7
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": 4450.0,
+        "variacion_pct": 988.9
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": 304750.0,
+     "variacion_ingresos_pct": 554.6,
+     "variacion_unidades": 271,
+     "variacion_unidades_pct": 661.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Laptop,108,270000.00,75.1,17,42500.00,227500.00,535.3,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,15,12000.00,72800.00,606.7,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,9,450.00,4450.00,988.9,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,41,54950.00,304750.00,554.6,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ncombinado,TOTAL,312,359700.00,,41,54950.00,304750.00,554.6,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "este_anio|ultimos_30_dias|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "este_anio|ultimos_30_dias|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 54950.0,
+       "unidades_anterior": 41,
+       "variacion_ingresos": 304750.0,
+       "variacion_ingresos_pct": 554.6,
+       "variacion_unidades": 271,
+       "variacion_unidades_pct": 661.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 17,
+        "ingresos_anterior": 42500.0,
+        "variacion_ingresos": 227500.0,
+        "variacion_pct": 535.3
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 15,
+        "ingresos_anterior": 12000.0,
+        "variacion_ingresos": 72800.0,
+        "variacion_pct": 606.7
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 9,
+        "ingresos_anterior": 450.0,
+        "variacion_ingresos": 4450.0,
+        "variacion_pct": 988.9
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 54950.0,
+     "unidades_anterior": 41,
+     "variacion_ingresos": 304750.0,
+     "variacion_ingresos_pct": 554.6,
+     "variacion_unidades": 271,
+     "variacion_unidades_pct": 661.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-10-12",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,108,270000.00,75.1,17,42500.00,227500.00,535.3,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,15,12000.00,72800.00,606.7,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,9,450.00,4450.00,988.9,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,41,54950.00,304750.00,554.6,2026-01-01,2026-11-10,2026-10-12,2026-11-10,PEN\n"
+  },
+  "este_anio|este_anio|todos": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "todos",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     },
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Laptop,108,270000.00,75.1,108,270000.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,106,84800.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,98,4900.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,312,359700.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ncombinado,TOTAL,312,359700.00,,312,359700.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "este_anio|este_anio|real": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "real",
+    "contiene_datos_demo": false,
+    "advertencia": null,
+    "origenes": {
+     "real": {
+      "total": {
+       "ingresos": 0.0,
+       "unidades": 0,
+       "numero_ventas": 0,
+       "ingresos_anterior": 0.0,
+       "unidades_anterior": 0,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": null,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": null
+      },
+      "productos": []
+     }
+    },
+    "total_combinado": {
+     "ingresos": 0.0,
+     "unidades": 0,
+     "numero_ventas": 0,
+     "ingresos_anterior": 0.0,
+     "unidades_anterior": 0,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": null,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": null
+    },
+    "producto_lider": null,
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\nreal,TOTAL,0,0.00,,0,0.00,0.00,,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  },
+  "este_anio|este_anio|demo": {
+   "json": {
+    "moneda": "PEN",
+    "periodo": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    },
+    "origen_filtro": "demo",
+    "contiene_datos_demo": true,
+    "advertencia": "Incluye datos ficticios de demostración (es_demo).",
+    "origenes": {
+     "demo": {
+      "total": {
+       "ingresos": 359700.0,
+       "unidades": 312,
+       "numero_ventas": 81,
+       "ingresos_anterior": 359700.0,
+       "unidades_anterior": 312,
+       "variacion_ingresos": 0.0,
+       "variacion_ingresos_pct": 0.0,
+       "variacion_unidades": 0,
+       "variacion_unidades_pct": 0.0
+      },
+      "productos": [
+       {
+        "producto": "Laptop",
+        "unidades": 108,
+        "ingresos": 270000.0,
+        "participacion_pct": 75.1,
+        "unidades_anterior": 108,
+        "ingresos_anterior": 270000.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Monitor",
+        "unidades": 106,
+        "ingresos": 84800.0,
+        "participacion_pct": 23.6,
+        "unidades_anterior": 106,
+        "ingresos_anterior": 84800.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       },
+       {
+        "producto": "Mouse",
+        "unidades": 98,
+        "ingresos": 4900.0,
+        "participacion_pct": 1.4,
+        "unidades_anterior": 98,
+        "ingresos_anterior": 4900.0,
+        "variacion_ingresos": 0.0,
+        "variacion_pct": 0.0
+       }
+      ]
+     }
+    },
+    "total_combinado": {
+     "ingresos": 359700.0,
+     "unidades": 312,
+     "numero_ventas": 81,
+     "ingresos_anterior": 359700.0,
+     "unidades_anterior": 312,
+     "variacion_ingresos": 0.0,
+     "variacion_ingresos_pct": 0.0,
+     "variacion_unidades": 0,
+     "variacion_unidades_pct": 0.0
+    },
+    "producto_lider": "Laptop",
+    "periodo_anterior": {
+     "inicio": "2026-01-01",
+     "fin": "2026-11-10"
+    }
+   },
+   "csv": "origen,producto,unidades,ingresos,participacion_pct,unidades_anterior,ingresos_anterior,variacion_ingresos,variacion_pct,periodo_inicio,periodo_fin,periodo_anterior_inicio,periodo_anterior_fin,moneda\ndemo,Laptop,108,270000.00,75.1,108,270000.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Monitor,106,84800.00,23.6,106,84800.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,Mouse,98,4900.00,1.4,98,4900.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\ndemo,TOTAL,312,359700.00,,312,359700.00,0.00,0.0,2026-01-01,2026-11-10,2026-01-01,2026-11-10,PEN\n"
+  }
+ }
+}

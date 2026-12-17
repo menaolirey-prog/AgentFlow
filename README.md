@@ -1,10 +1,14 @@
 # AgentFlow
 
+[![CI](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml)
+
 **English** · [Español](README.es.md)
 
 A tool-using commercial analytics agent for a fictional Peruvian retail business. Users ask sales questions in Spanish; an LLM chooses from a small set of **validated tools** that query PostgreSQL, and the application — not the model — computes every figure. A React interface and a FastAPI backend sit on top.
 
 > **Demo data only.** All sales in the database are fictional (`ventas.es_demo = true`): 84 rows in the author's local database, 81 in a fresh build. There are no real sales, and the agent and reports label demo figures as such.
+
+**[Try the live demo](https://menaolirey-prog.github.io/AgentFlow/)**: runs in the browser with no backend, no key and no language model. Its answers and reports were recorded by `scripts/grabar_demo.py`, which runs the real tools and report builder against the fictional database; questions that were not recorded get a notice instead of an improvised answer. CI fails if the recording drifts from the database.
 
 ![Chat view with a Markdown table (dark, 1440 px)](docs/screenshots/chat-dark-1440.png)
 
@@ -55,7 +59,7 @@ Repository layout:
 | `docs/` | `api-design.md`, `frontend-design.md` |
 | `tests/` | `unit/`, `integration/` (needs PostgreSQL), `evals/` |
 
-The files `agente.py`, `database.py`, `herramientas.py` and `test_*.py` in the root belong to the original prototype and are kept.
+The first single-file prototype (`agente.py`, `herramientas.py`, `database.py`) lives in `prototipo/` for reference; its tests still run with the suite.
 
 ## Features
 
@@ -136,7 +140,7 @@ cd frontend; npm test                               # Vitest (fetch mocked)
 cd frontend; npm run typecheck; npm run build
 ```
 
-At the time of the last commit: 254 unit tests, 19 integration tests and 27 frontend tests passed. Unit and frontend tests use fakes and mocks; none of them call Groq or Gemini. The tool-selection evaluation harness lives in `agentflow/evals.py` and `tests/evals/`.
+At the time of the last commit: 256 unit tests, 19 integration tests and 36 frontend tests passed. Unit and frontend tests use fakes and mocks; none of them call Groq or Gemini. GitHub Actions (`.github/workflows/ci.yml`) runs all three suites on every push and pull request: the integration tests run against a PostgreSQL 16 service built from the migrations, connecting as the least-privilege `agentflow_app` role, after `scripts/verificar_migraciones.py` checks the migrations from scratch. The tool-selection evaluation harness lives in `agentflow/evals.py` and `tests/evals/`.
 
 ## Security
 
@@ -149,13 +153,12 @@ At the time of the last commit: 254 unit tests, 19 integration tests and 27 fron
 ## Limitations
 
 - **Single user, shared key.** No accounts and no conversation ownership: anyone holding the key sees everything.
-- **Local development proxy only.** The key injection happens in the Vite dev server (`npm run dev`); a static deployment or `vite preview` does not inject it. A public demo would need a backend-for-frontend with its own login and an HttpOnly cookie, which is not implemented.
+- **Local development proxy only.** The key injection happens in the Vite dev server (`npm run dev`); a static deployment or `vite preview` does not inject it. A live demo of the full agent would need a backend-for-frontend with its own login and an HttpOnly cookie, which is not implemented; the public demo replays recorded tool results instead (five questions and the preset report periods).
 - **Fictional data.** There are no real sales; results describe a fictional business.
 - Chat answers are text (Markdown); the structured figures and tables are in the Reports screen.
 - The API does not link a message to its execution, so a resumed conversation that contained failed turns shows no per-turn trace.
 - Rate limits are in memory (single process).
-- Migrations were verified from scratch only on a local PostgreSQL 18 instance. The live demo database also contains 3 extra prototype sales (marked as demo by migration 006) that a fresh build does not have (84 vs 81 rows).
-- No license file has been added yet.
+- Migrations are verified from scratch on PostgreSQL 16 in CI and were also verified on a local PostgreSQL 18 instance. The live demo database also contains 3 extra prototype sales (marked as demo by migration 006) that a fresh build does not have (84 vs 81 rows).
 
 ## Video Demo
 
@@ -175,3 +178,8 @@ Captured with the API responses mocked in the browser (not a live backend), so t
 
 - [`docs/api-design.md`](docs/api-design.md) — API design
 - [`docs/frontend-design.md`](docs/frontend-design.md) — frontend design, integration and phase-4 validation
+- [`docs/desarrollo.md`](docs/desarrollo.md) — development guide (Spanish): commands, structure, design rules
+
+## License
+
+[MIT](LICENSE) © 2026 Jimena

@@ -22,7 +22,7 @@ Cada cifra de una respuesta existe en el resultado de una herramienta (verificad
 Conversaciones persistentes, ejecuciones por solicitud, reportes por periodo con comparación y origen real/demo/todos, CSV. La API usa una sola clave compartida (un usuario) y límites en memoria.
 
 ## Capabilities and Constraints
-Endpoints: `/v1/conversaciones` (crear, listar, mensajes, ejecuciones), `/v1/ejecuciones/{id}`, `/v1/reportes/ventas(.csv)`. Chat ≤4000 caracteres, 10 mensajes/min. Moneda y periodos definidos por el backend. Sin multiusuario todavía. Decisión abierta: mecanismo de demo pública (propuesto: BFF con login propio y datos demo).
+Endpoints: `/v1/conversaciones` (crear, listar, mensajes, ejecuciones), `/v1/ejecuciones/{id}`, `/v1/reportes/ventas(.csv)`. Chat ≤4000 caracteres, 10 mensajes/min. Moneda y periodos definidos por el backend. Sin multiusuario todavía. Demo pública: build estático que reproduce resultados grabados de las herramientas (`scripts/grabar_demo.py`, GitHub Pages). Decisión abierta: demo en vivo del agente completo (propuesto: BFF con login propio y datos demo).
 La clave `AGENTFLOW_API_KEY` nunca debe llegar al bundle de React.
 
 ## Brand Commitments

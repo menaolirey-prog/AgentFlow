@@ -1,10 +1,14 @@
 # AgentFlow
 
+[![CI](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml)
+
 [English](README.md) · **Español**
 
 Un agente de análisis comercial con herramientas para un negocio retail peruano ficticio. El usuario pregunta por sus ventas en español; un LLM elige entre un conjunto reducido de **herramientas validadas** que consultan PostgreSQL, y la aplicación —no el modelo— calcula cada cifra. Encima hay una interfaz en React y un backend en FastAPI.
 
 > **Solo datos de demostración.** Todas las ventas de la base son ficticias (`ventas.es_demo = true`): 84 filas en la base local de la autora y 81 en una construcción desde cero. No hay ventas reales, y el agente y los reportes rotulan las cifras demo como tales.
+
+**[Probar la demo en vivo](https://menaolirey-prog.github.io/AgentFlow/)**: corre en el navegador sin backend, sin clave y sin modelo de lenguaje. Sus respuestas y reportes los grabó `scripts/grabar_demo.py`, que ejecuta las herramientas y los reportes reales sobre la base de datos ficticia; una pregunta no grabada recibe un aviso en lugar de una respuesta improvisada. La CI falla si la grabación deja de coincidir con la base.
 
 ![Chat con una tabla Markdown (oscuro, 1440 px)](docs/screenshots/chat-dark-1440.png)
 
@@ -56,7 +60,7 @@ Estructura del repositorio:
 | `docs/` | `api-design.md`, `frontend-design.md` |
 | `tests/` | `unit/`, `integration/` (requiere PostgreSQL), `evals/` |
 
-Los archivos `agente.py`, `database.py`, `herramientas.py` y `test_*.py` de la raíz pertenecen al prototipo original y se conservan.
+El primer prototipo de un solo archivo (`agente.py`, `herramientas.py`, `database.py`) está en `prototipo/` como referencia; sus pruebas siguen corriendo con el resto.
 
 ## Funcionalidades
 
@@ -137,7 +141,7 @@ cd frontend; npm test                               # Vitest (fetch simulado)
 cd frontend; npm run typecheck; npm run build
 ```
 
-En el último commit de código pasaron 254 pruebas unitarias, 19 de integración y 27 del frontend. Las pruebas unitarias y del frontend usan dobles y mocks; ninguna llama a Groq ni a Gemini. El arnés de evaluación de selección de herramientas está en `agentflow/evals.py` y `tests/evals/`.
+En el último commit de código pasaron 256 pruebas unitarias, 19 de integración y 36 del frontend. Las pruebas unitarias y del frontend usan dobles y mocks; ninguna llama a Groq ni a Gemini. GitHub Actions (`.github/workflows/ci.yml`) corre las tres suites en cada push y pull request: las de integración usan un servicio PostgreSQL 16 construido con las migraciones y se conectan con el rol de permisos mínimos `agentflow_app`, después de que `scripts/verificar_migraciones.py` compruebe las migraciones desde cero. El arnés de evaluación de selección de herramientas está en `agentflow/evals.py` y `tests/evals/`.
 
 ## Seguridad
 
@@ -150,13 +154,12 @@ En el último commit de código pasaron 254 pruebas unitarias, 19 de integració
 ## Limitaciones
 
 - **Un solo usuario, clave compartida.** Sin cuentas ni propiedad de conversaciones: quien tiene la clave lo ve todo.
-- **Solo proxy de desarrollo local.** La inyección de la clave ocurre en el servidor de desarrollo de Vite (`npm run dev`); un despliegue estático o `vite preview` no la inyecta. Una demo pública necesitaría un backend-for-frontend con login propio y cookie HttpOnly, que no está implementado.
+- **Solo proxy de desarrollo local.** La inyección de la clave ocurre en el servidor de desarrollo de Vite (`npm run dev`); un despliegue estático o `vite preview` no la inyecta. Una demo en vivo del agente completo necesitaría un backend-for-frontend con login propio y cookie HttpOnly, que no está implementado; la demo pública reproduce en su lugar resultados grabados de las herramientas (cinco preguntas y los periodos predefinidos de los reportes).
 - **Datos ficticios.** No hay ventas reales; los resultados describen un negocio ficticio.
 - Las respuestas del chat son texto (Markdown); las cifras y tablas estructuradas están en la pantalla de Reportes.
 - La API no vincula un mensaje con su ejecución, por lo que una conversación reanudada con turnos fallidos no muestra la traza por turno.
 - Los límites de tasa están en memoria (un solo proceso).
-- Las migraciones se verificaron desde cero solo en una instancia local de PostgreSQL 18. La base demo del autor incluye 3 ventas extra del prototipo (marcadas como demo por la migración 006) que una construcción nueva no tiene (84 frente a 81 filas).
-- Aún no se ha añadido un archivo de licencia.
+- Las migraciones se verifican desde cero en PostgreSQL 16 en la CI y también se verificaron en una instancia local de PostgreSQL 18. La base demo de la autora incluye 3 ventas extra del prototipo (marcadas como demo por la migración 006) que una construcción nueva no tiene (84 frente a 81 filas).
 
 ## Demostración en video
 
@@ -176,3 +179,8 @@ Tomadas con las respuestas de la API simuladas en el navegador (no es un backend
 
 - [`docs/api-design.md`](docs/api-design.md) — diseño de la API
 - [`docs/frontend-design.md`](docs/frontend-design.md) — diseño del frontend, integración y validación de la fase 4
+- [`docs/desarrollo.md`](docs/desarrollo.md) — guía de desarrollo: comandos, estructura y decisiones de diseño
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Jimena
