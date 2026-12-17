@@ -1,5 +1,7 @@
 # AgentFlow
 
+[![CI](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml)
+
 [English](README.md) · **Español**
 
 Un agente de análisis comercial con herramientas para un negocio retail peruano ficticio. El usuario pregunta por sus ventas en español; un LLM elige entre un conjunto reducido de **herramientas validadas** que consultan PostgreSQL, y la aplicación —no el modelo— calcula cada cifra. Encima hay una interfaz en React y un backend en FastAPI.
@@ -137,7 +139,7 @@ cd frontend; npm test                               # Vitest (fetch simulado)
 cd frontend; npm run typecheck; npm run build
 ```
 
-En el último commit de código pasaron 254 pruebas unitarias, 19 de integración y 27 del frontend. Las pruebas unitarias y del frontend usan dobles y mocks; ninguna llama a Groq ni a Gemini. El arnés de evaluación de selección de herramientas está en `agentflow/evals.py` y `tests/evals/`.
+En el último commit de código pasaron 254 pruebas unitarias, 19 de integración y 27 del frontend. Las pruebas unitarias y del frontend usan dobles y mocks; ninguna llama a Groq ni a Gemini. GitHub Actions (`.github/workflows/ci.yml`) corre las tres suites en cada push y pull request: las de integración usan un servicio PostgreSQL 16 construido con las migraciones y se conectan con el rol de permisos mínimos `agentflow_app`, después de que `scripts/verificar_migraciones.py` compruebe las migraciones desde cero. El arnés de evaluación de selección de herramientas está en `agentflow/evals.py` y `tests/evals/`.
 
 ## Seguridad
 

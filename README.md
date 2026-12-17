@@ -1,5 +1,7 @@
 # AgentFlow
 
+[![CI](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/menaolirey-prog/AgentFlow/actions/workflows/ci.yml)
+
 **English** · [Español](README.es.md)
 
 A tool-using commercial analytics agent for a fictional Peruvian retail business. Users ask sales questions in Spanish; an LLM chooses from a small set of **validated tools** that query PostgreSQL, and the application — not the model — computes every figure. A React interface and a FastAPI backend sit on top.
@@ -136,7 +138,7 @@ cd frontend; npm test                               # Vitest (fetch mocked)
 cd frontend; npm run typecheck; npm run build
 ```
 
-At the time of the last commit: 254 unit tests, 19 integration tests and 27 frontend tests passed. Unit and frontend tests use fakes and mocks; none of them call Groq or Gemini. The tool-selection evaluation harness lives in `agentflow/evals.py` and `tests/evals/`.
+At the time of the last commit: 254 unit tests, 19 integration tests and 27 frontend tests passed. Unit and frontend tests use fakes and mocks; none of them call Groq or Gemini. GitHub Actions (`.github/workflows/ci.yml`) runs all three suites on every push and pull request: the integration tests run against a PostgreSQL 16 service built from the migrations, connecting as the least-privilege `agentflow_app` role, after `scripts/verificar_migraciones.py` checks the migrations from scratch. The tool-selection evaluation harness lives in `agentflow/evals.py` and `tests/evals/`.
 
 ## Security
 
